@@ -112,7 +112,7 @@ export default function HeroImageCarousel() {
 
   return (
     <section
-      className="relative z-20 -mt-[20dvh] w-full min-w-0 overflow-hidden"
+      className="relative z-20 -mt-[20dvh] lg:mt-0 w-full min-w-0 overflow-hidden"
       aria-roledescription="carousel"
       aria-label="Destaques em imagens"
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}

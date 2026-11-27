@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mountain, Award, Globe, Heart, Star, ArrowDown, ChevronRight, Phone } from 'lucide-react';
+import { Mountain, Award, Globe, Heart, Star, ChevronRight, Phone } from 'lucide-react';
 import AnimatedSection from '../components/AnimatedSection';
 import FeaturedProductSpotlight from '../components/FeaturedProductSpotlight';
 import ProductModal from '../components/ProductModal';
@@ -37,9 +37,9 @@ export default function Home() {
           <div className="absolute inset-x-0 top-[70svh] h-[30svh] bg-gradient-to-b from-transparent to-espresso sm:hidden" />
         </div>
 
-        {/* O padding inferior reserva o espaço do -mt-[20dvh] do HeroImageCarousel, que sobe sobre a hero.
+        {/* O padding inferior reserva o espaço do -mt-[20dvh] do HeroImageCarousel, que sobe sobre a hero no celular e no tablet. No desktop o carrossel começa abaixo da hero.
             No celular o texto começa abaixo da placa da fachada (pt-[40svh]). */}
-        <div className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-end px-6 pb-[calc(20dvh+1.75rem)] pt-[40svh] text-center sm:pt-28 sm:px-8 lg:px-12 xl:px-16">
+        <div className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-end px-6 pb-[calc(20dvh+1.75rem)] lg:pb-12 pt-[40svh] text-center sm:pt-28 sm:px-8 lg:px-12 xl:px-16">
           <div className="mx-auto min-w-0 max-w-4xl drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -98,21 +98,6 @@ export default function Home() {
               </motion.div>
           </div>
         </div>
-
-        <motion.div
-          className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-        >
-          <span className="font-sans text-[10px] uppercase tracking-[0.35em] text-cream/50">Rolar</span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ArrowDown size={16} className="text-cream/55" strokeWidth={1.75} />
-          </motion.div>
-        </motion.div>
       </section>
 
       <HeroImageCarousel />
