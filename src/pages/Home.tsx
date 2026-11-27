@@ -28,15 +28,18 @@ export default function Home() {
       {/* ===== HERO ===== */}
       <section className="relative isolate min-h-[100dvh] w-full min-w-0 overflow-hidden bg-espresso">
         <div className="pointer-events-none absolute inset-0" aria-hidden>
+          {/* No celular a foto fica com a altura da tela, para a fachada não crescer junto com o texto. */}
           <div
-            className="absolute inset-0 bg-cover bg-no-repeat bg-[position:52%_center] sm:bg-center"
+            className="absolute inset-x-0 top-0 h-[100svh] bg-cover bg-no-repeat bg-[position:52%_center] sm:h-full sm:bg-center"
             style={{ backgroundImage: "url('/hero-fachada-monges.webp')" }}
           />
           <div className="absolute inset-0 bg-espresso/50" />
+          <div className="absolute inset-x-0 top-[70svh] h-[30svh] bg-gradient-to-b from-transparent to-espresso sm:hidden" />
         </div>
 
-        {/* O padding inferior reserva o espaço do -mt-[20dvh] do HeroImageCarousel, que sobe sobre a hero. */}
-        <div className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-end px-6 pb-[calc(20dvh+1.75rem)] pt-28 text-center sm:px-8 lg:px-12 xl:px-16">
+        {/* O padding inferior reserva o espaço do -mt-[20dvh] do HeroImageCarousel, que sobe sobre a hero.
+            No celular o texto começa abaixo da placa da fachada (pt-[40svh]). */}
+        <div className="relative z-10 flex min-h-[100dvh] w-full flex-col items-center justify-end px-6 pb-[calc(20dvh+1.75rem)] pt-[40svh] text-center sm:pt-28 sm:px-8 lg:px-12 xl:px-16">
           <div className="mx-auto min-w-0 max-w-4xl drop-shadow-[0_2px_24px_rgba(0,0,0,0.35)]">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
@@ -54,7 +57,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 28 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, ease, delay: 0.2 }}
-                className="font-display py-1.5 text-[clamp(3.06rem,9.1vw,5.25rem)] font-semibold leading-[1.08] tracking-tight text-cream sm:text-[clamp(2.35rem,7vw,5.25rem)]"
+                className="font-display py-1.5 text-[2.6rem] font-semibold leading-[1.08] tracking-tight text-cream sm:text-[clamp(2.35rem,7vw,5.25rem)]"
               >
                 Da Serra da Mantiqueira
                 <span className="mt-1 block pb-1.5 italic">
@@ -66,7 +69,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.38 }}
-                className="font-display mx-auto mt-3 max-w-xl text-pretty text-lg leading-relaxed text-cream/85 md:text-xl"
+                className="font-display mx-auto mt-3 max-w-xl text-pretty text-base leading-relaxed text-cream/85 sm:text-lg md:text-xl"
               >
                 Geleias e doces artesanais produzidos a 1.600 m de altitude, na Serra da Mantiqueira. Tradição,
                 esmero e o carinho de quem faz no próprio ritmo da montanha.

@@ -8,11 +8,7 @@ const MAKER_VIDEO_FILE = 'maker/maker-loop.mp4';
 const VIDEO_POSTER_FILE = 'img-hero-bg.jpg';
 
 const STRIP_IMAGES: { file: string; alt: string }[] = [
-  { file: 'maker/frame-07.png', alt: 'Processo artesanal' },
   { file: 'maker/frame-08.png', alt: 'Cozinha e preparo' },
-  { file: 'maker/frame-09.png', alt: 'Seleção de frutas' },
-  { file: 'maker/frame-10.png', alt: 'Produção' },
-  { file: 'maker/frame-11.png', alt: 'Controle de qualidade' },
   { file: 'img-hero-bg.jpg', alt: 'Serra da Mantiqueira' },
   { file: 'maker/esteira-envase-1.webp', alt: 'Esteira da linha de envase' },
   { file: 'maker/esteira-envase-2.webp', alt: 'Linha de envase em funcionamento' },
