@@ -34,7 +34,7 @@ const timelineItems = [
   },
   {
     year: '2015',
-    title: 'Exportação Internacional',
+    title: 'Exportação',
     text: 'Os sabores da Mantiqueira cruzam fronteiras. A Fruitland entra no mercado internacional, começando a fornecer seus produtos para empresas de catering aéreo, levando nossa geleia brasileira ao mundo.',
   },
 ];

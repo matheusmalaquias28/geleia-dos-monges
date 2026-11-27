@@ -15,7 +15,7 @@ const spotlight: Record<string, { title?: string; image?: string }> = {
     title: 'Conserva de Berinjela Siciliana',
     image: '/berinjela-siciliana-monges.jpg',
   },
-  'doce-fondant': { title: 'Fondant de Leite', image: '/fondant-de-leite-monges.jpg' },
+  'doce-fondant': { title: 'Fondant de Leite', image: '/fondant-de-leite-monges.webp' },
 };
 
 interface FeaturedProductSpotlightProps {

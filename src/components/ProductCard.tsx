@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Product, categoryLabels } from '../data/products';
+import { useProductImageFit } from '../hooks/useProductImageFit';
 
 interface ProductCardProps {
   product: Product;
@@ -8,6 +9,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onClick }: ProductCardProps) {
   const availableSizes = product.sizes.filter((s) => s.available);
+  const { fit, onLoad } = useProductImageFit(product.image);
 
   return (
     <motion.button
@@ -21,13 +23,25 @@ export default function ProductCard({ product, onClick }: ProductCardProps) {
     >
       {product.image ? (
         <div className="relative aspect-[3/4] w-full overflow-hidden bg-white">
-          <img
-            src={product.image}
-            alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            loading="lazy"
-            decoding="async"
-          />
+          {/* Ajusta a foto para que todos os potes tenham o mesmo tamanho. */}
+          <div
+            className={`h-full w-full transition-opacity duration-300 ${fit === undefined ? 'opacity-0' : 'opacity-100'}`}
+            style={
+              fit
+                ? { transform: `translate(${fit.x * 100}%, ${fit.y * 100}%) scale(${fit.scale})` }
+                : undefined
+            }
+          >
+            <img
+              src={product.image}
+              alt={product.name}
+              onLoad={onLoad}
+              onError={onLoad}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       ) : (
         <div

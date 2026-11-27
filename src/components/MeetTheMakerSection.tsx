@@ -14,9 +14,10 @@ const STRIP_IMAGES: { file: string; alt: string }[] = [
   { file: 'maker/frame-10.png', alt: 'Produção' },
   { file: 'maker/frame-11.png', alt: 'Controle de qualidade' },
   { file: 'img-hero-bg.jpg', alt: 'Serra da Mantiqueira' },
-  { file: 'geleia-21.png', alt: 'Linha de geleias artesanais' },
-  { file: 'Slide 16_9 - 2.jpg', alt: 'Fruitland' },
-  { file: 'img-hero-bg-mobile.png', alt: 'Geleias e produtos' },
+  { file: 'maker/esteira-envase-1.webp', alt: 'Esteira da linha de envase' },
+  { file: 'maker/esteira-envase-2.webp', alt: 'Linha de envase em funcionamento' },
+  { file: 'maker/tacho-cozimento.webp', alt: 'Tacho de cozimento das geleias' },
+  { file: 'maker/estoque-expedicao.webp', alt: 'Estoque e expedição' },
 ];
 
 export default function MeetTheMakerSection() {

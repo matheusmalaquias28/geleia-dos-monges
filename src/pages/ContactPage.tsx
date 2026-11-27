@@ -260,9 +260,9 @@ export default function ContactPage() {
                     <div>
                       <p className="font-sans text-xs tracking-[0.2em] uppercase text-espresso/40 mb-1">Endereço</p>
                       <p className="font-body text-base text-espresso/70 leading-relaxed">
-                        Rod. Floriano Rodrigues Pinheiro, Km 46<br />
-                        (junto ao portal da cidade)<br />
-                        CEP 12460-000 — Campos do Jordão, SP
+                        Rua Julio Gonçalves Pinto, 211<br />
+                        Vila Izabela — Campos do Jordão, SP<br />
+                        CEP 12470-582
                       </p>
                     </div>
                   </div>

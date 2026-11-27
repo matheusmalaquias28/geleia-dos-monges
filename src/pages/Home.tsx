@@ -320,7 +320,7 @@ export default function Home() {
           <div className="divide-y divide-espresso/[0.08]">
             {[
               {
-                quote: 'A geleia de figo dos Monges é simplesmente incomparável. Desde que descobri, nunca mais quis outra.',
+                quote: 'A geleia de morango dos Monges é simplesmente incomparável. Desde que descobri, nunca mais quis outra.',
                 name: 'Ana Paula M.',
                 city: 'São Paulo, SP',
               },

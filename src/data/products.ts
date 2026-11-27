@@ -7,8 +7,7 @@ export type ProductCategory =
   | 'geleias-agridoce'
   | 'mel'
   | 'conservas'
-  | 'geleias-classic'
-  | 'geleias-viver';
+  | 'marca-propria';
 
 export interface ProductSize {
   label: string;
@@ -39,8 +38,7 @@ export const categoryOrder: ProductCategory[] = [
   'geleias-agridoce',
   'mel',
   'conservas',
-  'geleias-classic',
-  'geleias-viver',
+  'marca-propria',
 ];
 
 export const categoryLabels: Record<ProductCategory, string> = {
@@ -50,8 +48,7 @@ export const categoryLabels: Record<ProductCategory, string> = {
   'geleias-agridoce': 'Geleias Agridoce',
   mel: 'Mel',
   conservas: 'Conservas',
-  'geleias-classic': 'Geleias Classic',
-  'geleias-viver': 'Geleias Viver',
+  'marca-propria': 'Marca Própria',
 };
 
 const flavorStyle: Record<string, { emoji: string; color: string }> = {
@@ -237,9 +234,49 @@ const diet = (
   ),
 );
 
-// 3. DOCES — 35g, 230g e 410g
+// 3. DOCES — 35g, 230g e 410g; os fondants vêm primeiro
 const doces: Product[] = (
   [
+    {
+      id: 'doce-fondant',
+      name: 'Fondant',
+      emoji: '🍮',
+      color: '#c8851a',
+      sizes: sizes(['35g', true], ['230g', true], ['410g', true]),
+      image: img('fondant-de-leite-cremoso'),
+      sizeImages: {
+        '35g': imgV2('fondant-de-leite-cremoso-35g'),
+        '230g': img('fondant-de-leite-cremoso'),
+        '410g': img('fondant-de-leite'),
+      },
+      description: 'Cremoso e delicado, com textura macia e sabor suave que derrete na boca.',
+      details:
+        'Cremoso, delicado e irresistível, o Fondant de Leite é preparado com ingredientes selecionados para oferecer uma textura macia e um sabor suave que derrete na boca. Versátil e sofisticado, é perfeito para rechear e decorar bolos, tortas, doces, cupcakes e sobremesas, além de poder ser apreciado puro por quem busca um toque especial de doçura.',
+    },
+    {
+      id: 'doce-fondant-ameixa',
+      name: 'Fondant com Ameixa',
+      emoji: '🍮',
+      color: '#6b2d5a',
+      sizes: sizes(['230g', true], ['410g', true]),
+      sizeImages: { '230g': img('fondant-com-ameixa'), '410g': imgV4('fondant-com-ameixa-410g') },
+    },
+    {
+      id: 'doce-fondant-brigadeiro',
+      name: 'Fondant com Brigadeiro',
+      emoji: '🍮',
+      color: '#5a2d1a',
+      sizes: sizes(['230g', false], ['410g', true]),
+      image: img('fondant-com-brigadeiro'),
+    },
+    {
+      id: 'doce-fondant-goiaba',
+      name: 'Fondant com Goiaba',
+      emoji: '🍮',
+      color: '#c8851a',
+      sizes: sizes(['230g', true], ['410g', false]),
+      image: img('fondant-com-goiaba'),
+    },
     {
       id: 'doce-brigadeiro',
       name: 'Brigadeiro',
@@ -284,55 +321,16 @@ const doces: Product[] = (
       // Os nomes dos arquivos estão invertidos: o "410g" é o pote de 230g.
       sizeImages: { '230g': img('docei-de-goiaba-410g'), '410g': img('doce-de-goiaba') },
     },
-    {
-      id: 'doce-fondant',
-      name: 'Fondant',
-      emoji: '🍮',
-      color: '#c8851a',
-      sizes: sizes(['35g', true], ['230g', true], ['410g', true]),
-      image: img('fondant-de-leite-cremoso'),
-      sizeImages: {
-        '35g': imgV2('fondant-de-leite-cremoso-35g'),
-        '230g': img('fondant-de-leite-cremoso'),
-        '410g': img('fondant-de-leite'),
-      },
-      description: 'Cremoso e delicado, com textura macia e sabor suave que derrete na boca.',
-      details:
-        'Cremoso, delicado e irresistível, o Fondant de Leite é preparado com ingredientes selecionados para oferecer uma textura macia e um sabor suave que derrete na boca. Versátil e sofisticado, é perfeito para rechear e decorar bolos, tortas, doces, cupcakes e sobremesas, além de poder ser apreciado puro por quem busca um toque especial de doçura.',
-    },
-    {
-      id: 'doce-fondant-ameixa',
-      name: 'Fondant com Ameixa',
-      emoji: '🍮',
-      color: '#6b2d5a',
-      sizes: sizes(['230g', true], ['410g', true]),
-      sizeImages: { '230g': img('fondant-com-ameixa'), '410g': imgV4('fondant-com-ameixa-410g') },
-    },
-    {
-      id: 'doce-fondant-brigadeiro',
-      name: 'Fondant com Brigadeiro',
-      emoji: '🍮',
-      color: '#5a2d1a',
-      sizes: sizes(['230g', false], ['410g', true]),
-      image: img('fondant-com-brigadeiro'),
-    },
-    {
-      id: 'doce-fondant-goiaba',
-      name: 'Fondant com Goiaba',
-      emoji: '🍮',
-      color: '#c8851a',
-      sizes: sizes(['230g', true], ['410g', false]),
-      image: img('fondant-com-goiaba'),
-    },
   ] as Omit<Product, 'category' | 'available'>[]
 ).map((p) => ({
   ...p,
   category: 'doces' as const,
   available: true,
-  image: p.image ?? Object.values(p.sizeImages ?? {})[0],
+  // A foto principal é a do pote de 410g, quando houver.
+  image: p.sizeImages?.['410g'] ?? p.image ?? Object.values(p.sizeImages ?? {})[0],
 }));
 
-// 4. GELEIAS AGRIDOCE — gramatura não informada
+// 4. GELEIAS AGRIDOCE — gramatura não informada (exceto Hortelã, 220g)
 const agridoce: Product[] = (
   [
     ['Gengibre', '🫚', '#c8851a', img('geleia-de-gengibre')],
@@ -348,6 +346,16 @@ const agridoce: Product[] = (
   color,
   image,
 }));
+agridoce.push({
+  id: 'agridoce-hortela',
+  name: 'Geleia de Hortelã',
+  category: 'geleias-agridoce',
+  sizes: sizes(['220g', true]),
+  available: true,
+  emoji: '🌿',
+  color: '#4a6b2a',
+  image: imgV4('geleia-de-hortela-220g'),
+});
 
 // 5. MEL
 const mel: Product[] = [
@@ -355,11 +363,16 @@ const mel: Product[] = [
     id: 'mel',
     name: 'Mel',
     category: 'mel',
-    sizes: sizes(['45g', true], ['340g', false]),
+    sizes: sizes(['45g', true], ['340g', true]),
     available: true,
     emoji: '🍯',
     color: '#d4a40a',
-    image: imgV2('mel-florada-silvestre-45g'),
+    // A foto principal é a do pote maior.
+    image: imgV4('mel-florada-silvestre-340g'),
+    sizeImages: {
+      '45g': imgV2('mel-florada-silvestre-45g'),
+      '340g': imgV4('mel-florada-silvestre-340g'),
+    },
   },
 ];
 
@@ -392,9 +405,10 @@ const conservas: Product[] = [
   },
 ].map((p) => ({ ...p, category: 'conservas' as const, sizes: [], available: true }));
 
-// 7. GELEIAS CLASSIC — gramaturas não informadas
+// 7. MARCA PRÓPRIA — linhas Classic e Viver; gramaturas não informadas
+// Geleias Classic
 const classicImages: Record<string, string> = {
-  Amora: '/geleia-amora-produto.png',
+  Amora: imgV4('geleia-de-amora-classic-310g'),
   'Frutas Vermelhas': imgV4('geleia-de-frutas-vermelhas-classic-310g'),
   Laranja: imgV3('geleia-de-laranja-classic-310g'),
   // O arquivo não diz a linha, mas o rótulo é da Classic.
@@ -402,10 +416,10 @@ const classicImages: Record<string, string> = {
 };
 
 const classic = ['Amora', 'Frutas Vermelhas', 'Laranja', 'Morango'].map((flavor) =>
-  jam('geleias-classic', 'classic', 'Geleia Classic', flavor, [], { image: classicImages[flavor] }),
+  jam('marca-propria', 'classic', 'Geleia Classic', flavor, [], { image: classicImages[flavor] }),
 );
 
-// 8. GELEIAS VIVER — gramaturas não informadas
+// Geleias Viver
 const viverImages: Record<string, string> = {
   Amora: imgV3('geleia-de-amora-viver-200g'),
   Damasco: imgV4('geleia-de-damasco-viver-200g'),
@@ -415,7 +429,7 @@ const viverImages: Record<string, string> = {
 };
 
 const viver = ['Amora', 'Damasco', 'Frutas Vermelhas', 'Goiaba', 'Laranja'].map((flavor) =>
-  jam('geleias-viver', 'viver', 'Geleia Viver', flavor, [], { image: viverImages[flavor] }),
+  jam('marca-propria', 'viver', 'Geleia Viver', flavor, [], { image: viverImages[flavor] }),
 );
 
 export const products: Product[] = [
